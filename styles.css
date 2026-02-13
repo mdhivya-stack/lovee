@@ -1,0 +1,570 @@
+/* ========================================
+   Valentine's Day Website Styles
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   CSS Variables
+   ======================================== */
+:root {
+  --primary-pink: #FFB6C1;
+  --secondary-pink: #FF69B4;
+  --accent-pink: #FFC0CB;
+  --background-pink: #FFF0F5;
+  --dark-rose: #8B4557;
+  --light-rose: #FFEFF5;
+  --white: #FFFFFF;
+  --shadow-pink: rgba(255, 105, 180, 0.3);
+  --shadow-strong: rgba(255, 105, 180, 0.5);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--background-pink);
+  color: var(--dark-rose);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Heart Pattern Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--accent-pink) 2px, transparent 2px),
+    radial-gradient(circle at 80% 70%, var(--accent-pink) 2px, transparent 2px),
+    radial-gradient(circle at 50% 50%, var(--accent-pink) 1px, transparent 1px);
+  background-size: 100px 100px, 150px 150px, 80px 80px;
+  opacity: 0.3;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 15px var(--shadow-pink);
+}
+
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.5rem;
+  color: var(--white);
+  text-decoration: none;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  position: relative;
+  padding: 5px 0;
+  transition: all 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--white);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  font-weight: 700;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--white);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* ========================================
+   Main Content
+   ======================================== */
+main {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ========================================
+   Page Header
+   ======================================== */
+.page-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.page-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.8rem;
+  color: var(--secondary-pink);
+  text-shadow: 3px 3px 6px var(--shadow-pink);
+  margin-bottom: 10px;
+  animation: fadeInDown 0.8s ease;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: var(--dark-rose);
+  opacity: 0.8;
+}
+
+/* ========================================
+   Memory Gallery (Pages 1 & 2)
+   ======================================== */
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.memory-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow-pink);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease;
+}
+
+.memory-card:nth-child(1) { animation-delay: 0.1s; }
+.memory-card:nth-child(2) { animation-delay: 0.2s; }
+.memory-card:nth-child(3) { animation-delay: 0.3s; }
+
+.memory-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px var(--shadow-strong);
+}
+
+.memory-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--accent-pink), var(--primary-pink));
+}
+
+.memory-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.memory-image-container::after {
+  content: '💕';
+  position: absolute;
+  top: 10px;
+  right: 70px;
+  font-size: 1.5rem;
+  opacity: 0.8;
+}
+
+.memory-content {
+  padding: 5px;
+}
+
+.memory-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.3rem;
+  color: var(--secondary-pink);
+  margin-bottom: 10px;
+}
+
+.memory-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--dark-rose);
+}
+
+/* ========================================
+   Caption Section
+   ======================================== */
+.caption-section {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--light-rose), var(--white));
+  border-radius: 25px;
+  box-shadow: 0 4px 15px var(--shadow-pink);
+  margin-top: 30px;
+  animation: fadeIn 1s ease;
+}
+
+.caption-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.8rem;
+  color: var(--secondary-pink);
+  line-height: 1.6;
+}
+
+.caption-heart {
+  display: inline-block;
+  animation: heartbeat 1.5s ease infinite;
+}
+
+/* ========================================
+   Valentine's Page (Page 3)
+   ======================================== */
+.valentine-container {
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.valentine-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.5rem;
+  color: var(--secondary-pink);
+  text-shadow: 4px 4px 8px var(--shadow-pink);
+  margin-bottom: 20px;
+  animation: pulse 2s ease infinite, fadeIn 1s ease;
+}
+
+.valentine-subtitle {
+  font-size: 1.5rem;
+  color: var(--dark-rose);
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* Floating Hearts Animation */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -100px;
+  font-size: 2rem;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+.floating-heart:nth-child(1) { left: 10%; animation-duration: 6s; font-size: 1.5rem; animation-delay: 0s; }
+.floating-heart:nth-child(2) { left: 25%; animation-duration: 8s; font-size: 2rem; animation-delay: 1s; }
+.floating-heart:nth-child(3) { left: 40%; animation-duration: 7s; font-size: 1.8rem; animation-delay: 2s; }
+.floating-heart:nth-child(4) { left: 55%; animation-duration: 9s; font-size: 2.2rem; animation-delay: 0.5s; }
+.floating-heart:nth-child(5) { left: 70%; animation-duration: 6.5s; font-size: 1.6rem; animation-delay: 1.5s; }
+.floating-heart:nth-child(6) { left: 85%; animation-duration: 7.5s; font-size: 2rem; animation-delay: 2.5s; }
+.floating-heart:nth-child(7) { left: 15%; animation-duration: 8.5s; font-size: 1.4rem; animation-delay: 3s; }
+.floating-heart:nth-child(8) { left: 60%; animation-duration: 7s; font-size: 1.9rem; animation-delay: 0.8s; }
+.floating-heart:nth-child(9) { left: 80%; animation-duration: 9s; font-size: 1.7rem; animation-delay: 1.8s; }
+.floating-heart:nth-child(10) { left: 35%; animation-duration: 6.8s; font-size: 2.1rem; animation-delay: 2.2s; }
+
+/* Surprise Button */
+.surprise-btn {
+  background: linear-gradient(135deg, var(--secondary-pink), var(--primary-pink));
+  color: var(--white);
+  border: none;
+  padding: 18px 45px;
+  font-size: 1.3rem;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px var(--shadow-strong);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+  margin-top: 30px;
+  animation: bounce 2s ease infinite;
+}
+
+.surprise-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px var(--shadow-strong);
+}
+
+.surprise-btn:active {
+  transform: scale(0.95);
+}
+
+/* Surprise Message */
+.surprise-message {
+  display: none;
+  margin-top: 30px;
+  padding: 30px 50px;
+  background: linear-gradient(135deg, var(--white), var(--light-rose));
+  border-radius: 25px;
+  box-shadow: 0 8px 30px var(--shadow-strong);
+  animation: revealMessage 0.5s ease;
+}
+
+.surprise-message.show {
+  display: block;
+}
+
+.surprise-message {
+  color: var(--secondary-pink);
+  margin-bottom: 10px;
+}
+
+.responsive-img {
+  width: 50%;
+  height: auto;
+}
+
+.surprise-message p {
+  font-size: 1.3rem;
+  color: var(--dark-rose);
+}
+
+.hearts-around {
+  font-size: 2rem;
+  margin: 0 10px;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+  color: var(--white);
+  font-size: 0.9rem;
+  margin-top: 50px;
+}
+
+footer span {
+  animation: heartbeat 1.5s ease infinite;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -100px;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes revealMessage {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ========================================
+   Responsive Styles
+   ======================================== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 20px;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(135deg, var(--secondary-pink), var(--primary-pink));
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 20px;
+    transform: translateY(-150%);
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow-pink);
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .memory-gallery {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .memory-image {
+    height: 200px;
+  }
+
+  .caption-text {
+    font-size: 1.3rem;
+  }
+
+  .valentine-title {
+    font-size: 2.2rem;
+  }
+
+  .valentine-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .surprise-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+  }
+
+  .surprise-message {
+    font-size: 1.8rem;
+  }
+
+  .surprise-message p {
+    font-size: 1.1rem;
+  }
+
+  .Section{
+    margin-left: -20px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .memory-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .valentine-title {
+    font-size: 2.8rem;
+  }
+}
